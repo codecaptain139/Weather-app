@@ -7,11 +7,12 @@ function WeatherResult({
   }){
     return (
         <div>
-            <p>City: {city}</p>
-            <p>Temperature: {temperature}</p>
-            <p>Humidity: {humidity}</p>
-            <p>Wind: {wind}</p>
-            <p>Condition: {condition}</p>
+            <h2>{city}</h2>
+
+             <p>🌡️ Temperature: {temperature}</p>
+             <p>💧 Humidity: {humidity}</p>
+             <p>💨 Wind: {wind}</p>
+             <p>☁️ Condition: {condition}</p>
         </div>
     )
 }
