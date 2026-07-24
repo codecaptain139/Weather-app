@@ -5,15 +5,29 @@ import WeatherResult from './Components/WeatherResult';
 function App() {
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
+    if(city.trim() === "") return;
+
+    setLoading(true);
+
+    const response = await fetch(
+      `https://api.weatherapi.com/v1/current.json?key=b6e3933e6c2f4e6183a163138262407&q=${city}&aqi=no`
+    )
+
+    const data = await response.json()
+    
+
     setWeather({
-      city: "Delhi",
-      temperature: "34°C",
-      humidity: "65%",
-      wind: "12 km/h",
-      condition: "Clear Sky"
+      city: data.location.name,
+      temperature: `${data.current.temp_c} °C`,
+      humidity: `${data.current.humidity} %`,
+      wind: `${data.current.wind_kph} Km/h`,
+      condition: data.current.condition.text
     });
+
+    setLoading(false);
   }
 
   return(
@@ -34,13 +48,14 @@ function App() {
 
         <button onClick={handleSearch}>Search</button>
       </div>
-    
-       {weather === null && (
-          <p>Search for a city to see weather...</p>
-        )}
 
-        {
-          weather !== null && (
+      {loading && <p>Loading...</p>}
+    
+       {!loading && weather === null && (
+          <p>Search for a city to see weather...</p>
+       )}
+
+        {!loading && weather !== null && (
             <WeatherResult
               city={weather.city}
               temperature={weather.temperature}
@@ -48,7 +63,7 @@ function App() {
               wind={weather.wind}
               condition={weather.condition}
             />
-          )}
+        )}
 
     </div>
   );
