@@ -6,28 +6,41 @@ function App() {
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSearch = async () => {
     if(city.trim() === "") return;
 
     setLoading(true);
 
-    const response = await fetch(
-      `https://api.weatherapi.com/v1/current.json?key=b6e3933e6c2f4e6183a163138262407&q=${city}&aqi=no`
-    )
+    try{
+      const response = await fetch(
+        `https://api.weatherapi.com/v1/current.json?key=b6e3933e6c2f4e6183a163138262407&q=${city}&aqi=no`
+      )
 
-    const data = await response.json()
+      if(!response.ok){
+        setError("Data not Found...");
+        setWeather(null)
+        return;
+      }
+
+      const data = await response.json()
     
 
-    setWeather({
-      city: data.location.name,
-      temperature: `${data.current.temp_c} °C`,
-      humidity: `${data.current.humidity} %`,
-      wind: `${data.current.wind_kph} Km/h`,
-      condition: data.current.condition.text
-    });
-
-    setLoading(false);
+      setWeather({
+        city: data.location.name,
+        temperature: `${data.current.temp_c} °C`,
+        humidity: `${data.current.humidity} %`,
+        wind: `${data.current.wind_kph} Km/h`,
+        condition: data.current.condition.text
+      });
+    }
+    catch(error){
+      console.log(error)
+    }
+    finally{
+      setLoading(false);
+    }
   }
 
   return(
@@ -46,12 +59,17 @@ function App() {
           />
         </div>
 
-        <button onClick={handleSearch}>Search</button>
+        <button 
+          onClick={handleSearch}
+          disabled={loading}
+        >{loading ? "Searching..." : "Search"}</button>
       </div>
 
       {loading && <p>Loading...</p>}
+
+      {error && <p>{error}</p>}
     
-       {!loading && weather === null && (
+       {!error && !loading && weather === null && (
           <p>Search for a city to see weather...</p>
        )}
 
