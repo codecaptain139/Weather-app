@@ -1,0 +1,27 @@
+.weather-card{
+    border: 1px solid #ddd;
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.weather-card h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.weather-item{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0px;
+    border-bottom: 1px solid #eee;
+}
+
+.weather-item:last-child{
+    border-bottom: none;
+}
+
+.weather-item span:first-child{
+    font-weight: 600;
+}

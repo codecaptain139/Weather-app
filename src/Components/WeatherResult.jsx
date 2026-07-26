@@ -1,3 +1,5 @@
+import "./WeatherResult.css";
+
 function WeatherResult({
     city,
     temperature,
@@ -6,13 +8,28 @@ function WeatherResult({
     condition
   }){
     return (
-        <div>
+        <div className="weather-card">
             <h2>{city}</h2>
 
-             <p>🌡️ Temperature: {temperature}</p>
-             <p>💧 Humidity: {humidity}</p>
-             <p>💨 Wind: {wind}</p>
-             <p>☁️ Condition: {condition}</p>
+            <div className="weather-item">
+                <span>Temperature</span>
+                <span>{temperature}</span>
+            </div>
+
+            <div className="weather-item">
+                <span>Humidity</span>
+                <span>{humidity}</span>
+            </div>
+
+            <div className="weather-item">
+                <span>Wind</span>
+                <span>{wind}</span>
+            </div>
+
+            <div className="weather-item">
+                <span>Condition</span>
+                <span>{condition}</span>
+            </div>
         </div>
     )
 }

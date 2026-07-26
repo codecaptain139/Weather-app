@@ -9,34 +9,41 @@ function App() {
   const [error, setError] = useState("");
 
   const handleSearch = async () => {
-    if(city.trim() === "") return;
+    if(city.trim() === "") {
+      setError("Please enter a city name.")
+      return
+    };
 
+    setError("")
     setLoading(true);
+    setWeather(null)
 
     try{
       const response = await fetch(
-        `https://api.weatherapi.com/v1/current.json?key=b6e3933e6c2f4e6183a163138262407&q=${city}&aqi=no`
-      )
+        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=1bc88ba872c9333dde3234422061be9b&units=metric`
+      );
+
 
       if(!response.ok){
-        setError("Data not Found...");
+        const errorData = await response.json()
+        setError(errorData.error.message);
         setWeather(null)
         return;
       }
 
       const data = await response.json()
-    
 
+    
       setWeather({
-        city: data.location.name,
-        temperature: `${data.current.temp_c} °C`,
-        humidity: `${data.current.humidity} %`,
-        wind: `${data.current.wind_kph} Km/h`,
-        condition: data.current.condition.text
+        city: data.name,
+        temperature: `${data.main.temp} °C`,
+        humidity: `${data.main.humidity} %`,
+        wind: `${data.wind.speed} m/s`,
+        condition: data.weather[0].description,
       });
     }
     catch(error){
-      console.log(error)
+      setError(errorData.message)
     }
     finally{
       setLoading(false);
@@ -49,17 +56,23 @@ function App() {
 
       <div className="search-form">
         <div className="input-grp">
-          <label>Enter City</label>
+          <label>Enter City:</label>
 
           <input 
             type="text"
             placeholder='Enter City...'
             value={city}
             onChange={(e) => setCity(e.target.value)}
+            onKeyDown={(e) => {
+              if(e.key === "Enter"){
+                handleSearch();
+              }
+            }}
           />
         </div>
 
         <button 
+          className='search-btn'
           onClick={handleSearch}
           disabled={loading}
         >{loading ? "Searching..." : "Search"}</button>
